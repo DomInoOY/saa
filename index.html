@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>14 февраля ❤️</title>
+    <style>
+        /* Базовые стили */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Переменные */
+        :root {
+            --white: #FFFFFF;
+            --pink: #FFD1DC;
+            --lavender: #E0BBE4;
+            --text-dark: #333333;
+            --gold: #FFD700;
+            --purple: #8B008B;
+        }
+
+        /* Body */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #FFD1DC 0%, #E0BBE4 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: var(--text-dark);
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><text y="24" font-size="24">💕</text></svg>'), auto;
+        }
+
+        /* Контейнер */
+        .app-container {
+            width: 100%;
+            max-width: 390px;
+            margin: 0 auto;
+            min-height: 100vh;
+            position: relative;
+            overflow-y: auto;
+            scroll-snap-type: y mandatory;
+            scroll-behavior: smooth;
+        }
+
+        /* Экраны */
+        .screen {
+            min-height: 100vh;
+            padding: 40px 20px 80px;
+            scroll-snap-align: start;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* Заголовки */
+        h1 {
+            font-size: 28px;
+            color: var(--text-dark);
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: 600;
+            position: relative;
+            display: inline-block;
+        }
+
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.5s ease;
+        }
+
+        h1.animate::after {
+            width: 100%;
+        }
+
+        h2 {
+            font-size: 32px;
+            color: var(--purple);
+            /* ← Измененный цвет на темно-фиолетовый */
+            text-align: center;
+            margin-bottom: 40px;
+            font-weight: 700;
+            line-height: 1.3;
+            text-shadow: 2px 2px 4px rgba(139, 0, 139, 0.3);
+            /* ← Добавлена тень */
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        /* Навигация */
+        .nav-dots {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 10px 20px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--lavender);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background: var(--pink);
+            transform: scale(1.3);
+            box-shadow: 0 0 10px rgba(255, 209, 220, 0.5);
+        }
+
+        /* Экран 0 - Приветствие */
+        .welcome-container {
+            text-align: center;
+            animation: fadeInUp 1s ease;
+            position: relative;
+            z-index: 10;
+        }
+
+        .princess-crown {
+            font-size: 60px;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+            filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.5));
+        }
+
+        .welcome-title {
+            font-size: 24px;
+            color: var(--text-dark);
+            margin-bottom: 30px;
+            font-weight: 600;
+            line-height: 1.4;
+            position: relative;
+        }
+
+        .welcome-message {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 25px;
+            padding: 30px 25px;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 25px rgba(224, 187, 228, 0.3);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .welcome-message::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: shimmerEffect 3s ease-in-out infinite;
+        }
+
+        .typewriter {
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            overflow: hidden;
+            white-space: nowrap;
+            animation: typing 3s steps(40, end);
+        }
+
+        .welcome-text {
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            opacity: 0;
+            animation: fadeIn 1s ease forwards;
+            animation-delay: 3s;
+        }
+
+        .signature {
+            font-size: 20px;
+            color: var(--pink);
+            font-weight: 600;
+            font-style: italic;
+            margin-top: 20px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .signature::after {
+            content: '❤️';
+            position: absolute;
+            right: -30px;
+            top: 50%;
+            transform: translateY(-50%);
+            animation: heartbeat 1.5s ease infinite;
+        }
+
+        .next-button {
+            background: linear-gradient(135deg, var(--pink), var(--lavender));
+            color: var(--white);
+            border: none;
+            padding: 18px 50px;
+            border-radius: 35px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(224, 187, 228, 0.4);
+            animation: pulse 2s ease-in-out infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .next-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .next-button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .next-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(224, 187, 228, 0.5);
+        }
+
+        /* Экран 1 - Причины */
+        .reasons-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .reason-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(224, 187, 228, 0.3);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .reason-card.expanded {
+            box-shadow: 0 8px 25px rgba(224, 187, 228, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .reason-main {
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .reason-number {
+            font-size: 24px;
+            color: var(--pink);
+            font-weight: bold;
+            min-width: 25px;
+        }
+
+        .reason-heart {
+            font-size: 24px;
+            animation: heartbeat 1.5s ease infinite;
+        }
+
+        .reason-text {
+            font-size: 16px;
+            color: var(--text-dark);
+            line-height: 1.4;
+            flex: 1;
+        }
+
+        .reason-arrow {
+            font-size: 20px;
+            color: var(--lavender);
+            transition: transform 0.3s ease;
+        }
+
+        .reason-card.expanded .reason-arrow {
+            transform: rotate(180deg);
+        }
+
+        .reason-hidden {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+            background: rgba(255, 209, 220, 0.2);
+        }
+
+        .reason-card.expanded .reason-hidden {
+            max-height: 200px;
+        }
+
+        .reason-hidden-text {
+            padding: 0 20px 20px 20px;
+            font-size: 14px;
+            color: var(--text-dark);
+            line-height: 1.5;
+            font-style: italic;
+        }
+
+        /* Экран 2 - Игра */
+        .game-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            max-width: 320px;
+            margin: 0 auto;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .memory-card {
+            aspect-ratio: 1;
+            background: var(--white);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(224, 187, 228, 0.3);
+            position: relative;
+            transform-style: preserve-3d;
+        }
+
+        .memory-card.flipped {
+            background: var(--lavender);
+            transform: rotateY(180deg);
+            animation: cardFlip 0.6s ease;
+        }
+
+        .memory-card.matched {
+            background: linear-gradient(135deg, var(--pink), var(--lavender));
+            animation: matchPulse 0.6s ease;
+            pointer-events: none;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+        }
+
+        .card-back {
+            position: absolute;
+            color: var(--lavender);
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .card-front {
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            transform: rotateY(180deg);
+        }
+
+        .memory-card.flipped .card-back {
+            opacity: 0;
+        }
+
+        .memory-card.flipped .card-front {
+            opacity: 1;
+            transform: rotateY(0);
+        }
+
+        .game-message {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 20px;
+            color: var(--text-dark);
+            font-weight: 600;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .game-message.show {
+            opacity: 1;
+            animation: bounceIn 0.8s ease;
+        }
+
+        /* Экран 3 - Галерея */
+        .gallery-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            max-width: 320px;
+            margin: 0 auto;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .gallery-item {
+            aspect-ratio: 1;
+            background: var(--white);
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(224, 187, 228, 0.3);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(224, 187, 228, 0.4);
+        }
+
+        .gallery-icon {
+            font-size: 48px;
+            margin-bottom: 10px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .gallery-item:nth-child(2) .gallery-icon {
+            animation-delay: 0.5s;
+        }
+
+        .gallery-item:nth-child(3) .gallery-icon {
+            animation-delay: 1s;
+        }
+
+        .gallery-item:nth-child(4) .gallery-icon {
+            animation-delay: 1.5s;
+        }
+
+        .gallery-label {
+            font-size: 16px;
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        /* Экран 4-8 - Фото */
+        .photo-screen-container {
+            text-align: center;
+            animation: fadeInUp 0.8s ease;
+            position: relative;
+            z-index: 10;
+        }
+
+        .photo-frame {
+            background: var(--white);
+            border-radius: 25px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(224, 187, 228, 0.4);
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+            transform: rotate(-2deg);
+            transition: all 0.3s ease;
+        }
+
+        .photo-frame:hover {
+            transform: rotate(0deg) scale(1.02);
+            box-shadow: 0 15px 35px rgba(224, 187, 228, 0.5);
+        }
+
+        .photo-frame:nth-child(even) {
+            transform: rotate(2deg);
+        }
+
+        .photo-frame:nth-child(even):hover {
+            transform: rotate(0deg) scale(1.02);
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: auto;
+            max-height: 50vh;
+            object-fit: contain;
+            border-radius: 15px;
+            display: block;
+        }
+
+        .photo-caption {
+            margin-top: 20px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            position: relative;
+        }
+
+        .photo-caption h3 {
+            font-size: 24px;
+            color: var(--pink);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .photo-caption p {
+            font-size: 18px;
+            color: var(--text-dark);
+            line-height: 1.5;
+            font-style: italic;
+        }
+
+        .photo-number {
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            background: var(--gold);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(255, 215, 0, 0.4);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* Экран 9 - Поздравление */
+        .congratulations-container {
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .congratulations-text {
+            font-size: 20px;
+            line-height: 1.6;
+            color: var(--text-dark);
+            margin-bottom: 30px;
+            font-weight: 400;
+        }
+
+        .heart-button {
+            background: linear-gradient(135deg, var(--pink), var(--lavender));
+            color: var(--white);
+            border: none;
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(224, 187, 228, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .heart-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .heart-button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .heart-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(224, 187, 228, 0.5);
+        }
+
+        /* Падающие сердечки */
+        .falling-hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            animation: fall linear infinite;
+            color: var(--pink);
+            opacity: 0.8;
+        }
+
+        /* Анимации */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes heartbeat {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.2);
+            }
+        }
+
+        @keyframes matchPulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.1);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes celebrate {
+
+            0%,
+            100% {
+                transform: rotate(0deg) scale(1);
+            }
+
+            25% {
+                transform: rotate(5deg) scale(1.05);
+            }
+
+            75% {
+                transform: rotate(-5deg) scale(1.05);
+            }
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes shimmer {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.8;
+            }
+        }
+
+        @keyframes shimmerEffect {
+            0% {
+                transform: translateX(-100%) translateY(-100%) rotate(45deg);
+            }
+
+            100% {
+                transform: translateX(100%) translateY(100%) rotate(45deg);
+            }
+        }
+
+        @keyframes typing {
+            from {
+                width: 0;
+            }
+
+            to {
+                width: 100%;
+            }
+        }
+
+        @keyframes spin {
+            from {
+                transform: translateY(-50%) rotate(0deg);
+            }
+
+            to {
+                transform: translateY(-50%) rotate(360deg);
+            }
+        }
+
+        @keyframes bounceIn {
+            0% {
+                transform: scale(0.3);
+                opacity: 0;
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+
+            70% {
+                transform: scale(0.9);
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes cardFlip {
+            0% {
+                transform: rotateY(0);
+            }
+
+            100% {
+                transform: rotateY(180deg);
+            }
+        }
+
+        /* Адаптивность */
+        @media (min-width: 391px) {
+            .app-container {
+                box-shadow: 0 0 30px rgba(0, 0, 0, 0.1);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app-container" id="appContainer">
+
+        <!-- Экран 0 - Приветствие -->
+        <section class="screen" id="screen0">
+            <div class="welcome-container">
+                <div class="princess-crown">👑</div>
+                <h1 class="welcome-title">Моя любимая принцесса</h1>
+
+                <div class="welcome-message">
+                    <p class="typewriter">В честь твоего дня рождения.</p>
+                    <p class="welcome-text">
+                        и праздника всех влюбленных, с опозданием конечно, но, я бы хотел порадовать
+                        вот такой задумкой
+                    </p>
+                    <p class="welcome-text" style="animation-delay: 4s;">
+                        И пусть такой подарочек<br>
+                        греет тебя в столь не теплое время, и всегда знай, я буду рядом
+                    </p>
+                    <p class="signature">С любовью, твой Гаврилюкис</p>
+                </div>
+
+                <button class="next-button" onclick="scrollToScreen(1)">Далее →</button>
+            </div>
+        </section>
+
+        <!-- Экран 1 - Причины -->
+        <section class="screen" id="screen1">
+            <h1>Почему я тебя люблю</h1>
+            <div class="reasons-container">
+                <div class="reason-card" onclick="toggleReason(this)">
+                    <div class="reason-main">
+                        <span class="reason-number">1</span>
+                        <span class="reason-heart">❤️</span>
+                        <span class="reason-text">За твой восхитительный смех</span>
+                        <span class="reason-arrow">▼</span>
+                    </div>
+                    <div class="reason-hidden">
+                        <p class="reason-hidden-text">Когда ты смеешься, весь мир становится ярче. Твой смех - моя
+                            любимая мелодия.</p>
+                    </div>
+                </div>
+
+                <div class="reason-card" onclick="toggleReason(this)">
+                    <div class="reason-main">
+                        <span class="reason-number">2</span>
+                        <span class="reason-heart">❤️</span>
+                        <span class="reason-text">За то, какая ты красивая</span>
+                        <span class="reason-arrow">▼</span>
+                    </div>
+                    <div class="reason-hidden">
+                        <p class="reason-hidden-text">Ты восхитительная и прекрасна во всем</p>
+                    </div>
+                </div>
+
+                <div class="reason-card" onclick="toggleReason(this)">
+                    <div class="reason-main">
+                        <span class="reason-number">3</span>
+                        <span class="reason-heart">❤️</span>
+                        <span class="reason-text">За наше будущее</span>
+                        <span class="reason-arrow">▼</span>
+                    </div>
+                    <div class="reason-hidden">
+                        <p class="reason-hidden-text">Хочу провести его с тобой</p>
+                    </div>
+                </div>
+
+                <div class="reason-card" onclick="toggleReason(this)">
+                    <div class="reason-main">
+                        <span class="reason-number">4</span>
+                        <span class="reason-heart">❤️</span>
+                        <span class="reason-text">За твою безумную поддержку</span>
+                        <span class="reason-arrow">▼</span>
+                    </div>
+                    <div class="reason-hidden">
+                        <p class="reason-hidden-text">Даже когда я ощущал что весь мир против меня, ты подавала мне свою
+                            руку, которую я готов расцеловать,спасибо тебе за это моя любимая!!!</p>
+                    </div>
+                </div>
+
+                <div class="reason-card" onclick="toggleReason(this)">
+                    <div class="reason-main">
+                        <span class="reason-number">5</span>
+                        <span class="reason-heart">❤️</span>
+                        <span class="reason-text">За твой юмор</span>
+                        <span class="reason-arrow">▼</span>
+                    </div>
+                    <div class="reason-hidden">
+                        <p class="reason-hidden-text">Кис твой юмор, он гениален, это просто чтото с чемто</p>
+                    </div>
+                </div>
+
+                <div class="reason-card" onclick="toggleReason(this)">
+                    <div class="reason-main">
+                        <span class="reason-number">6</span>
+                        <span class="reason-heart">❤️</span>
+                        <span class="reason-text">За то, что ты есть</span>
+                        <span class="reason-arrow">▼</span>
+                    </div>
+                    <div class="reason-hidden">
+                        <p class="reason-hidden-text">Просто знание, что ты существуешь в этом мире, делает его лучше.
+                            Ты - моё вдохновение.</p>
+                    </div>
+                </div>
+
+                <div class="reason-card" onclick="toggleReason(this)">
+                    <div class="reason-main">
+                        <span class="reason-number">7</span>
+                        <span class="reason-heart">❤️</span>
+                        <span class="reason-text">Просто за то, что ты - ты</span>
+                        <span class="reason-arrow">▼</span>
+                    </div>
+                    <div class="reason-hidden">
+                        <p class="reason-hidden-text">Ты уникальна, неповторима и идеальна. Люблю каждую твою клеточку!
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Экран 2 - Игра -->
+        <section class="screen" id="screen2">
+            <h1>Найди одинаковые смайлики</h1>
+            <div class="game-container" id="gameContainer"></div>
+            <div class="game-message" id="gameMessage">Ты справилась! ❤️</div>
+        </section>
+
+        <!-- Экраны с фото -->
+        <section class="screen" id="screen3">
+            <div class="photo-screen-container">
+                <div class="photo-frame">
+                    <div class="photo-number">1</div>
+                    <img src="aa1.jpg" alt="Фото 1" loading="lazy">
+                </div>
+                <div class="photo-caption">
+                    <h3>Ты милейшее создание</h3>
+                    <p>На этом фото ты такая милая и прикольная, что невозможно не улыбнуться!</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="screen" id="screen4">
+            <div class="photo-screen-container">
+                <div class="photo-frame">
+                    <div class="photo-number">2</div>
+                    <img src="aa2.jpg" alt="Фото 2" loading="lazy">
+                </div>
+                <div class="photo-caption">
+                    <h3>Снова ты милейшее создание</h3>
+                    <p>Каждый твой взгляд, каждая улыбка делает мир лучше!</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="screen" id="screen5">
+            <div class="photo-screen-container">
+                <div class="photo-frame">
+                    <div class="photo-number">3</div>
+                    <img src="aa3.jpg" alt="Фото 3" loading="lazy">
+                </div>
+                <div class="photo-caption">
+                    <h3>Где мы</h3>
+                    <p>Наши лучшие моменты вместе - это бесценно!</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="screen" id="screen6">
+            <div class="photo-screen-container">
+                <div class="photo-frame">
+                    <div class="photo-number">4</div>
+                    <img src="aa4.jpg" alt="Фото 4" loading="lazy">
+                </div>
+                <div class="photo-caption">
+                    <h3>Ой 😅</h3>
+                    <p>это я так</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="screen" id="screen7">
+            <div class="photo-screen-container">
+                <div class="photo-frame">
+                    <div class="photo-number">5</div>
+                    <img src="aa5.jpg" alt="Фото 5" loading="lazy">
+                </div>
+                <div class="photo-caption">
+                    <h3>О, я</h3>
+                    <p>На этом фото вижу двух кис 😁</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="screen" id="screen8">
+            <div class="photo-screen-container">
+                <div class="photo-frame">
+                    <div class="photo-number">6</div>
+                    <img src="aa6.jpg" alt="Фото 6" loading="lazy">
+                </div>
+                <div class="photo-caption">
+                    <h3>О тут уже я</h3>
+                    <p>И вот я в своей стихии! 🎭</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Экран 9 - Поздравление -->
+        <section class="screen" id="screen9">
+            <div class="falling-hearts" id="fallingHearts"></div>
+            <div class="congratulations-container">
+                <h2>С Днем всех влюбленных!</h2>
+                <p class="congratulations-text">
+                    Спасибо, что ты есть.<br>
+                    Ты — лучшее, что со мной случалось.<br>
+                    Я тебя люблю!
+                </p>
+                <button class="heart-button" onclick="createMoreHearts()">❤️ Ещё сердечек</button>
+            </div>
+        </section>
+    </div>
+
+    <!-- Навигация -->
+    <div class="nav-dots">
+        <div class="dot active" onclick="scrollToScreen(0)"></div>
+        <div class="dot" onclick="scrollToScreen(1)"></div>
+        <div class="dot" onclick="scrollToScreen(2)"></div>
+        <div class="dot" onclick="scrollToScreen(3)"></div>
+        <div class="dot" onclick="scrollToScreen(4)"></div>
+        <div class="dot" onclick="scrollToScreen(5)"></div>
+        <div class="dot" onclick="scrollToScreen(6)"></div>
+        <div class="dot" onclick="scrollToScreen(7)"></div>
+        <div class="dot" onclick="scrollToScreen(8)"></div>
+        <div class="dot" onclick="scrollToScreen(9)"></div>
+    </div>
+
+    <script>
+        // Глобальные переменные
+        let currentScreen = 0;
+        let gameCards = [];
+        let flippedCards = [];
+        let matchedPairs = 0;
+        let canFlip = true;
+        const gameEmojis = ['😊', '😍', '🐶', '☕'];
+        const totalScreens = 10;
+
+        // Инициализация
+        document.addEventListener('DOMContentLoaded', function () {
+            initGame();
+            initScrollListener();
+            initFallingHearts();
+            animateTitle();
+        });
+
+        // Функция для раскрытия причины
+        function toggleReason(card) {
+            const isExpanded = card.classList.contains('expanded');
+
+            // Закрываем все карточки
+            document.querySelectorAll('.reason-card').forEach(c => {
+                c.classList.remove('expanded');
+            });
+
+            // Открываем текущую если была закрыта
+            if (!isExpanded) {
+                card.classList.add('expanded');
+            }
+        }
+
+        // Инициализация игры
+        function initGame() {
+            const gameContainer = document.getElementById('gameContainer');
+            const cards = [...gameEmojis, ...gameEmojis];
+
+            // Перемешиваем
+            for (let i = cards.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [cards[i], cards[j]] = [cards[j], cards[i]];
+            }
+
+            // Создаем карточки
+            cards.forEach((emoji, index) => {
+                const card = document.createElement('div');
+                card.className = 'memory-card';
+                card.dataset.emoji = emoji;
+                card.innerHTML = `
+                    <span class="card-back">?</span>
+                    <span class="card-front">${emoji}</span>
+                `;
+                card.addEventListener('click', () => flipCard(card));
+                gameContainer.appendChild(card);
+                gameCards.push(card);
+            });
+        }
+
+        // Переворот карточки
+        function flipCard(card) {
+            if (!canFlip || card.classList.contains('flipped') || card.classList.contains('matched')) {
+                return;
+            }
+
+            card.classList.add('flipped');
+            flippedCards.push(card);
+
+            if (flippedCards.length === 2) {
+                canFlip = false;
+                setTimeout(() => checkForMatch(), 600);
+            }
+        }
+
+        // Проверка совпадения
+        function checkForMatch() {
+            const [card1, card2] = flippedCards;
+            const match = card1.dataset.emoji === card2.dataset.emoji;
+
+            if (match) {
+                card1.classList.add('matched');
+                card2.classList.add('matched');
+                matchedPairs++;
+                flippedCards = [];
+                canFlip = true;
+
+                if (matchedPairs === gameEmojis.length) {
+                    showGameMessage();
+                }
+            } else {
+                setTimeout(() => {
+                    card1.classList.remove('flipped');
+                    card2.classList.remove('flipped');
+                    flippedCards = [];
+                    canFlip = true;
+                }, 1000);
+            }
+        }
+
+        // Показ сообщения о победе
+        function showGameMessage() {
+            const gameMessage = document.getElementById('gameMessage');
+            gameMessage.classList.add('show');
+        }
+
+        // Слушатель скролла
+        function initScrollListener() {
+            const container = document.getElementById('appContainer');
+            container.addEventListener('scroll', () => {
+                const scrollPosition = container.scrollTop;
+                const screenHeight = container.clientHeight;
+                const newScreen = Math.round(scrollPosition / screenHeight);
+
+                if (newScreen !== currentScreen && newScreen >= 0 && newScreen < totalScreens) {
+                    currentScreen = newScreen;
+                    updateDots();
+                }
+            });
+        }
+
+        // Обновление точек навигации
+        function updateDots() {
+            const dots = document.querySelectorAll('.dot');
+            dots.forEach((dot, index) => {
+                if (index === currentScreen) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+        }
+
+        // Прокрутка к экрану
+        function scrollToScreen(screenNumber) {
+            const container = document.getElementById('appContainer');
+            const screenHeight = container.clientHeight;
+            const targetScroll = screenNumber * screenHeight;
+
+            container.scrollTo({
+                top: targetScroll,
+                behavior: 'smooth'
+            });
+
+            currentScreen = screenNumber;
+            updateDots();
+        }
+
+        // Падающие сердечки
+        function initFallingHearts() {
+            const container = document.getElementById('fallingHearts');
+            if (!container) return;
+
+            for (let i = 0; i < 10; i++) {
+                setTimeout(() => {
+                    createFallingHeart(container);
+                }, i * 500);
+            }
+        }
+
+        function createFallingHeart(container) {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.textContent = ['❤️', '💕', '💖', '💗'][Math.floor(Math.random() * 4)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            container.appendChild(heart);
+
+            setTimeout(() => heart.remove(), 5000);
+        }
+
+        // Дополнительные сердечки
+        function createMoreHearts() {
+            const container = document.getElementById('fallingHearts');
+            if (!container) return;
+
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart';
+                    heart.textContent = '❤️';
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                    heart.style.animationDuration = (Math.random() * 2 + 1) + 's';
+                    container.appendChild(heart);
+
+                    setTimeout(() => heart.remove(), 3000);
+                }, i * 100);
+            }
+        }
+
+        // Анимация заголовка
+        function animateTitle() {
+            setTimeout(() => {
+                document.querySelector('.welcome-title').classList.add('animate');
+            }, 500);
+        }
+
+        // Свайпы
+        let touchStartY = 0;
+        let touchEndY = 0;
+
+        document.addEventListener('touchstart', (e) => {
+            touchStartY = e.changedTouches[0].screenY;
+        });
+
+        document.addEventListener('touchend', (e) => {
+            touchEndY = e.changedTouches[0].screenY;
+            handleSwipe();
+        });
+
+        function handleSwipe() {
+            const diff = touchStartY - touchEndY;
+
+            if (Math.abs(diff) > 50) {
+                if (diff > 0 && currentScreen < totalScreens - 1) {
+                    scrollToScreen(currentScreen + 1);
+                } else if (diff < 0 && currentScreen > 0) {
+                    scrollToScreen(currentScreen - 1);
+                }
+            }
+        }
+    </script>
+</body>
+
+</html>
